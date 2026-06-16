@@ -1,0 +1,25 @@
+.message-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #ddd;
+  background: white;
+  align-items: center;
+  gap: 10px;
+}
+
+.message-input input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.message-input button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 20px;
+  background: #0084ff;
+  color: white;
+  cursor: pointer;
+}

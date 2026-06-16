@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatApp – WhatsApp Style</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="loginScreen" class="screen active">
+  <div class="login-wrapper">
+    <div class="login-logo">
+      <div class="logo-icon"><i class="fa-solid fa-message"></i></div>
+      <h1>ChatApp</h1>
+      <p>Connect instantly with anyone</p>
+    </div>
+    <div class="login-card">
+      <h2>Sign In</h2>
+      <div id="loginError" class="error-msg hidden">Invalid email or password</div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <i class="fa-regular fa-envelope"></i>
+          <input type="email" id="loginEmail" placeholder="Enter your email" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="loginPassword" placeholder="Enter your password" />
+        </div>
+      </div>
+      <button class="btn-primary" onclick="handleLogin()">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+      </button>
+      <div class="demo-accounts">
+        <p>Demo Accounts:</p>
+        <div class="demo-btns">
+          <button onclick="fillDemo('alice@chat.com','alice123')" class="demo-btn">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=alice" class="demo-avatar"/>
+            Alice
+          </button>
+          <button onclick="fillDemo('bob@chat.com','bob123')" class="demo-btn">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=bob" class="demo-avatar"/>
+            Bob
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN CHAT SCREEN ===== -->
+<div id="chatScreen" class="screen">
+  <div class="app-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-profile-bar">
+          <img id="currentUserAvatar" class="my-avatar" src="" alt=""/>
+          <div class="my-info">
+            <span id="currentUserName" class="my-name"></span>
+            <span class="status-dot-wrap"><span class="status-dot online"></span> Online</span>
+          </div>
+        </div>
+        <button class="icon-btn" onclick="logout()" title="Logout">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search contacts..." id="searchInput" oninput="filterContacts()"/>
+      </div>
+
+      <div class="contacts-label">Contacts</div>
+      <div class="contacts-list" id="contactsList"></div>
+    </div>
+
+    <!-- RIGHT CHAT AREA -->
+    <div class="chat-area" id="chatArea">
+      <!-- Empty state -->
+      <div class="empty-chat" id="emptyChat">
+        <div class="empty-icon"><i class="fa-solid fa-comments"></i></div>
+        <h3>Select a chat to start messaging</h3>
+        <p>Choose a contact from the left panel</p>
+      </div>
+
+      <!-- Active chat -->
+      <div class="active-chat hidden" id="activeChat">
+        <!-- Chat Header -->
+        <div class="chat-header">
+          <button class="back-btn" onclick="closeChatMobile()">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <img id="chatAvatar" class="chat-avatar" src="" alt=""/>
+          <div class="chat-header-info">
+            <span id="chatName" class="chat-name"></span>
+            <span id="chatStatus" class="chat-sub">Online</span>
+          </div>
+          <div class="chat-actions">
+            <button class="icon-btn"><i class="fa-solid fa-video"></i></button>
+            <button class="icon-btn"><i class="fa-solid fa-phone"></i></button>
+            <button class="icon-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages-container" id="messagesContainer">
+          <div class="date-badge">Today</div>
+        </div>
+
+        <!-- Typing indicator -->
+        <div class="typing-indicator hidden" id="typingIndicator">
+          <span id="typingName"></span> is typing
+          <span class="dots"><span></span><span></span><span></span></span>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="input-bar">
+          <button class="icon-btn attach-btn"><i class="fa-solid fa-paperclip"></i></button>
+          <div class="message-input-wrap">
+            <input type="text" id="messageInput" placeholder="Type a message..." 
+              onkeydown="handleKeyDown(event)" oninput="onTyping()"/>
+            <button class="emoji-btn"><i class="fa-regular fa-face-smile"></i></button>
+          </div>
+          <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

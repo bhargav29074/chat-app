@@ -1,0 +1,37 @@
+.call-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.8);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.call-box{
+  width:420px;
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.call-box h2{
+  margin-bottom:15px;
+}
+
+.call-box p{
+  margin-bottom:25px;
+  font-size:18px;
+}
+
+.call-box button{
+  background:red;
+  color:white;
+  border:none;
+  padding:12px 25px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:16px;
+}

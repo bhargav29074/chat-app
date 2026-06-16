@@ -1,0 +1,71 @@
+.message-list {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: #e5ddd5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message {
+  max-width: 60%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.message.left {
+  background: white;
+  align-self: flex-start;
+  border-top-left-radius: 0;
+}
+
+.message.right {
+  background: #0084ff;
+  color: white;
+  align-self: flex-end;
+  border-top-right-radius: 0;
+}
+/* INPUT AREA */
+
+.message-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  background: white;
+  border-top: 1px solid #ddd;
+}
+
+.message-input input {
+  flex: 1;
+  height: 45px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  padding: 0 18px;
+  font-size: 15px;
+  outline: none;
+}
+
+.message-input input:focus {
+  border-color: #0084ff;
+}
+
+.message-input button {
+  height: 45px;
+  min-width: 90px;
+  border: none;
+  border-radius: 25px;
+  background: #0084ff;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.message-input button:hover {
+  transform: scale(1.03);
+}
