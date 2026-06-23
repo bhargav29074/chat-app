@@ -22,16 +22,20 @@ function Login() {
         }
       );
 
+      console.log("Login Success", res.data);
       localStorage.setItem(
-        "token",
-        res.data.token
-      );
+  "token",
+  res.data.token
+);
 
-      localStorage.setItem(
-        "user",
-        JSON.stringify(res.data.user)
-      );
+localStorage.setItem(
+  "user",
+  JSON.stringify(res.data.user)
+);
 
+window.location.href = "/chat";
+
+console.log("After Navigate");
       navigate("/chat");
     } catch (error) {
       alert(

@@ -11,13 +11,30 @@ const messageSchema = new mongoose.Schema(
     receiver: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: true,
+      default: null,
+    },
+
+    group: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Group",
+      default: null,
     },
 
     text: {
-      type: String,
-      required: true,
-    },
+  type: String,
+  default: "",
+},
+
+
+file: {
+  type: String,
+  default: "",
+},
+
+fileType: {
+  type: String,
+  default: "",
+},
   },
   {
     timestamps: true,

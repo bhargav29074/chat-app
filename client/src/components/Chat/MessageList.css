@@ -69,3 +69,33 @@
 .message-input button:hover {
   transform: scale(1.03);
 }
+.attach-btn{
+  position:relative;
+}
+
+.attach-menu{
+  position:absolute;
+  bottom:70px;
+  right:80px;   /* value adjust kar sakte ho */
+
+  background:white;
+  border-radius:12px;
+  padding:8px;
+
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.chat-image{
+  max-width:250px;
+  border-radius:10px;
+  display:block;
+  margin-bottom:5px;
+}
+
+.chat-video{
+  max-width:300px;
+  border-radius:10px;
+  display:block;
+  margin-bottom:5px;
+}

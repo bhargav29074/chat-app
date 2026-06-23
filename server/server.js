@@ -1,11 +1,13 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
+const path = require("path");
 const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const messageRoutes = require("./routes/messageRoutes");
+const groupRoutes = require("./routes/groupRoutes");
 
 const http = require("http");
 const { Server } = require("socket.io");
@@ -18,11 +20,18 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(
+  "/uploads",
+  express.static(
+    path.join(__dirname, "uploads")
+  )
+);
 
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/messages", messageRoutes);
+app.use("/api/groups", groupRoutes);
 
 app.get("/", (req, res) => {
   res.send("Backend Running...");
@@ -53,28 +62,66 @@ io.on("connection", (socket) => {
   });
 
   // Call User
- socket.on("call-user", ({ to, type }) => {
-  const receiverSocket = onlineUsers[to];
+ socket.on(
+  "call-user",
+  ({ to, from, type, signalData }) => {
 
-  if (receiverSocket) {
-    io.to(receiverSocket).emit(
-      "incoming-call",
-      {
-        type,
-      }
-    );
-  }
-});
-  // Answer Call
-  socket.on("answer-call", ({ to, answer }) => {
-    const receiverSocket = onlineUsers[to];
+    console.log("🔥 CALL USER EVENT");
+
+    console.log({
+      to,
+      from,
+      type,
+      signalData,
+    });
+
+    const receiverSocket =
+      onlineUsers[to];
 
     if (receiverSocket) {
-      io.to(receiverSocket).emit("call-answered", {
-        answer,
-      });
+      io.to(receiverSocket).emit(
+        "incoming-call",
+        {
+          from,
+          type,
+          signalData,
+        }
+      );
     }
-  });
+  }
+);
+  // Answer Call
+  socket.on(
+  "answer-call",
+  ({ to, signal }) => {
+    const receiverSocket =
+      onlineUsers[to];
+
+    if (receiverSocket) {
+      io.to(receiverSocket).emit(
+        "call-accepted",
+        signal
+      );
+    }
+  }
+);
+
+// Peer Signal Exchange
+socket.on(
+  "peer-signal",
+  ({ to, signal }) => {
+    const receiverSocket =
+      onlineUsers[to];
+
+    if (receiverSocket) {
+      io.to(receiverSocket).emit(
+        "peer-signal",
+        signal
+      );
+    }
+  }
+);
+
 
   // End Call
   socket.on("end-call", ({ to }) => {
@@ -84,6 +131,29 @@ io.on("connection", (socket) => {
       io.to(receiverSocket).emit("call-ended");
     }
   });
+
+  // ======================
+  // GROUP CHAT
+  // ======================
+
+  socket.on("join-group", (groupId) => {
+    socket.join(groupId);
+
+    console.log(
+      `Socket ${socket.id} joined group ${groupId}`
+    );
+  });
+
+ socket.on(
+  "group-message",
+  (messageData) => {
+    io.to(messageData.group).emit(
+      "receive-group-message",
+      messageData
+    );
+  }
+);
+
 
   socket.on("disconnect", () => {
     console.log("User Disconnected:", socket.id);

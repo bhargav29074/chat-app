@@ -10,8 +10,14 @@ import {
 import "./Sidebar.css";
 import { API_URL } from "../../config";
 
-function Sidebar({ selectedUser, setSelectedUser }) {
+function Sidebar({
+  selectedUser,
+  setSelectedUser,
+  selectedGroup,
+  setSelectedGroup,
+}) {
   const [users, setUsers] = useState([]);
+  const [groups, setGroups] = useState([]);
 
   let currentUser = null;
 
@@ -22,8 +28,9 @@ function Sidebar({ selectedUser, setSelectedUser }) {
   }
 
   useEffect(() => {
-    fetchUsers();
-  }, []);
+  fetchUsers();
+  fetchGroups();
+}, []);
 
   const fetchUsers = async () => {
     try {
@@ -41,6 +48,22 @@ function Sidebar({ selectedUser, setSelectedUser }) {
       console.log(error);
     }
   };
+  const fetchGroups = async () => {
+  try {
+    const res = await axios.get(
+      `${API_URL}/api/groups`,
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      }
+    );
+
+    setGroups(res.data);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
   return (
     <div className="sidebar">
@@ -61,8 +84,31 @@ function Sidebar({ selectedUser, setSelectedUser }) {
           <span>Chats</span>
         </div>
       </div>
+<hr />
 
-      <hr />
+<h4 style={{ padding: "10px 20px" }}>
+  Groups
+</h4>
+
+{groups.map((group) => (
+  <div
+    key={group._id}
+    className={`menu-item ${
+      selectedGroup?._id === group._id
+        ? "active"
+        : ""
+    }`}
+    onClick={() => {
+      setSelectedGroup(group);
+      setSelectedUser(null);
+    }}
+  >
+    👥 {group.name}
+  </div>
+))}
+
+<hr />
+      
 
       <div>
         {users.map((user) => (
@@ -71,7 +117,10 @@ function Sidebar({ selectedUser, setSelectedUser }) {
             className={`menu-item ${
               selectedUser?._id === user._id ? "active" : ""
             }`}
-            onClick={() => setSelectedUser(user)}
+            onClick={() => {
+  setSelectedUser(user);
+  setSelectedGroup(null);
+}}
           >
             <FaUsers />
             <span>{user.name}</span>
